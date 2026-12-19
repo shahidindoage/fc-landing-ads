@@ -78,8 +78,12 @@ nav a:hover{color:var(--amber)}
 .back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font:800 13px Manrope,sans-serif;color:var(--navy);cursor:pointer}
 .back:hover{border-color:var(--amber)}
 .bar a{color:var(--blue);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff}
-.frame{position:relative;height:640px;background:#fff;overflow:hidden}
-.frame iframe{position:absolute;top:0;left:0;width:calc(100% + 30px);height:calc(100% + 30px);border:0;max-width:none}
+.zoom{display:inline-flex;align-items:center;gap:2px;flex:none;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px}
+.zb,.zl{border:0;background:transparent;color:var(--navy);cursor:pointer;font:800 13px Manrope,sans-serif}
+.zb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}.zl{min-width:44px;height:30px;padding:0 6px;border-radius:999px}
+.zb:hover,.zl:hover{background:var(--peach)}.zb:disabled{opacity:.35;cursor:default;background:transparent}
+.frame{--z:1;position:relative;height:640px;background:#fff;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;width:calc(100% / var(--z) + 30px);height:calc(100% / var(--z) + 30px);transform:scale(var(--z));transform-origin:0 0;border:0;max-width:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:700}
 [hidden]{display:none!important}
 .card{min-width:0}
@@ -146,7 +150,7 @@ header .wrap{height:64px}header img{height:36px;max-width:190px;object-fit:conta
 .service{flex-direction:row;justify-content:flex-start;gap:10px;padding:14px 12px;font-size:13px;text-align:left}
 .service svg{width:22px;height:22px}
 .opt{padding:12px;gap:12px;font-size:14px}.opt:hover{transform:none}
-.bar{padding:10px 12px;gap:8px}.bar b{font-size:13px}.back{padding:7px 12px}
+.bar{padding:10px 12px;gap:6px 8px}.bar b{font-size:13px}.back{padding:7px 12px}
 .frame{height:560px}
 .stats .wrap{grid-template-columns:1fr 1fr;gap:18px 12px;padding-top:24px;padding-bottom:24px}
 .stat{flex-direction:column;align-items:flex-start;gap:8px}.stat svg{width:30px;height:30px}.stat b{font-size:20px}.stat span{font-size:12.5px;display:block}
@@ -160,6 +164,7 @@ summary{padding:16px 16px;font-size:15px}details p{padding:0 16px 18px;font-size
 footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
 .wa{right:14px;bottom:14px;width:52px;height:52px}
 }
+@media(max-width:620px),(min-width:981px) and (max-width:1040px){.bar{display:grid;grid-template-columns:auto 1fr auto;row-gap:8px}.bar a{grid-column:3;grid-row:1}.zoom{grid-column:1/-1;grid-row:2;justify-self:center}}
 @media(max-width:380px){.svc{grid-template-columns:1fr}.hero h1{font-size:27px}.stats .wrap{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -188,6 +193,8 @@ footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
 <symbol id="down" viewBox="0 0 24 24"><path d="M17 17H7V7M17 7 7 17"/></symbol>
 <symbol id="ic-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
 <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+<symbol id="zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></symbol>
 </defs></svg>
 
 <div class="top"><div class="wrap"><span>Licensed freight forwarder &middot; <b>FMC &middot; NVOCC &middot; OTI &middot; TSA &middot; IAC</b></span><a href="tel:+19292096003"><svg class="i"><use href="#phone"/></svg>929-209-6003</a></div></div>
@@ -221,7 +228,7 @@ footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
 <p class="note"><svg class="i"><use href="#lock"/></svg>No registration required. Your details are never sold or shared.</p>
 </div>
 <div id="step2" class="body s2" hidden>
-<div class="bar"><button type="button" id="back" class="back"><svg class="i"><use href="#ic-back"/></svg>Back</button><b id="ttl"></b><a id="ext" target="_blank" rel="noopener" aria-label="Open calculator in a new tab"><svg class="i"><use href="#ic-ext"/></svg></a></div>
+<div class="bar"><button type="button" id="back" class="back"><svg class="i"><use href="#ic-back"/></svg>Back</button><b id="ttl"></b><div class="zoom" role="group" aria-label="Calculator zoom"><button type="button" id="zout" class="zb" aria-label="Zoom out"><svg class="i"><use href="#zoom-out"/></svg></button><button type="button" id="zl" class="zl" aria-label="Reset zoom to 100%">100%</button><button type="button" id="zin" class="zb" aria-label="Zoom in"><svg class="i"><use href="#zoom-in"/></svg></button></div><a id="ext" target="_blank" rel="noopener" aria-label="Open calculator in a new tab"><svg class="i"><use href="#ic-ext"/></svg></a></div>
 <div class="frame"><div class="load" id="load">Loading calculator&hellip;</div><iframe id="calc" title="Freight calculator" loading="lazy"></iframe></div>
 </div></div>
 </div></div>
@@ -307,6 +314,14 @@ function openCalc(t,u){
  $('quote').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('back').onclick=()=>{$('step2').hidden=true;$('step1').hidden=false;$('stepLbl').textContent='Step 1 of 2';$('calc').src='about:blank'};
+let z=1;
+function setZ(v){
+ z=Math.min(2,Math.max(.5,Math.round(v*10)/10));
+ document.querySelector('.frame').style.setProperty('--z',z);
+ const p=Math.round(z*100)+'%';$('zl').textContent=p;$('zl').setAttribute('aria-label','Reset zoom to 100% (now '+p+')');
+ $('zout').disabled=z<=.5;$('zin').disabled=z>=2;
+}
+$('zout').onclick=()=>setZ(z-.1);$('zin').onclick=()=>setZ(z+.1);$('zl').onclick=()=>setZ(1);
 const bg=$('burger'),mn=$('mnav');
 function menu(o){mn.hidden=!o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')}
 bg.onclick=()=>menu(mn.hidden);mn.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});

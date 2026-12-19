@@ -308,22 +308,9 @@ function choose(k){
 function openCalc(t,u){
  $('step1').hidden=true;$('step2').hidden=false;$('stepLbl').textContent='Step 2 of 2';
  $('ttl').textContent=t;$('load').style.display='grid';
- const f=$('calc');f.onload=()=>{$('load').style.display='none';formOnly(f)};f.src=u;
+ const f=$('calc');f.onload=()=>$('load').style.display='none';f.src=u;
  $('quote').scrollIntoView({behavior:'smooth',block:'start'});
 }
-let fh=0;
-function formOnly(f){
- fh=0;
- try{const d=f.contentDocument;
-  if(d&&d.body&&d.querySelector('form')){
-   d.querySelectorAll('form *').forEach(e=>{const k=e.matches('input,select,textarea,button,label,option,optgroup,[onclick]')||e.closest('table')||e.querySelector('input,select,textarea,button,[onclick]')||(e.matches('img')&&e.getBoundingClientRect().height<=70);if(!k)e.setAttribute('data-hide','')});
-   const s=d.createElement('style');s.textContent='html,body{background:#fff!important}body *:not(form):not(form *):not(:has(form)):not(.ui-widget):not(.ui-widget *){display:none!important}[data-hide]{display:none!important}';d.head.appendChild(s);
-   fh=Math.ceil(d.querySelector('form').getBoundingClientRect().bottom);
-  }
- }catch(e){}
- fit();
-}
-function fit(){const m=innerWidth<=620?560:innerWidth<=980?600:640;document.querySelector('.frame').style.height=fh?Math.min(m,Math.max(120,fh*z+16))+'px':''}
 $('back').onclick=()=>{$('step2').hidden=true;$('step1').hidden=false;$('stepLbl').textContent='Step 1 of 2';$('calc').src='about:blank'};
 let z=1;
 function setZ(v){
@@ -331,7 +318,6 @@ function setZ(v){
  document.querySelector('.frame').style.setProperty('--z',z);
  const p=Math.round(z*100)+'%';$('zl').textContent=p;$('zl').setAttribute('aria-label','Reset zoom to 100% (now '+p+')');
  $('zout').disabled=z<=.5;$('zin').disabled=z>=2;
- fit();
 }
 $('zout').onclick=()=>setZ(z-.1);$('zin').onclick=()=>setZ(z+.1);$('zl').onclick=()=>setZ(1);
 const bg=$('burger'),mn=$('mnav');

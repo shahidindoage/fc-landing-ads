@@ -77,7 +77,6 @@ nav a:hover{color:var(--amber)}
 .bar b{flex:1;color:var(--navy);font-size:14px;line-height:1.3}
 .back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font:800 13px Manrope,sans-serif;color:var(--navy);cursor:pointer}
 .back:hover{border-color:var(--amber)}
-.bar a{color:var(--blue);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff}
 .zoom{display:inline-flex;align-items:center;gap:2px;flex:none;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px}
 .zb,.zl{border:0;background:transparent;color:var(--navy);cursor:pointer;font:800 13px Manrope,sans-serif}
 .zb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}.zl{min-width:44px;height:30px;padding:0 6px;border-radius:999px}
@@ -164,7 +163,7 @@ summary{padding:16px 16px;font-size:15px}details p{padding:0 16px 18px;font-size
 footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
 .wa{right:14px;bottom:14px;width:52px;height:52px}
 }
-@media(max-width:620px),(min-width:981px) and (max-width:1040px){.bar{display:grid;grid-template-columns:auto 1fr auto;row-gap:8px}.bar a{grid-column:3;grid-row:1}.zoom{grid-column:1/-1;grid-row:2;justify-self:center}}
+@media(max-width:620px),(min-width:981px) and (max-width:1040px){.bar{display:grid;grid-template-columns:auto 1fr;row-gap:8px}.zoom{grid-column:1/-1;grid-row:2;justify-self:center}}
 @media(max-width:380px){.svc{grid-template-columns:1fr}.hero h1{font-size:27px}.stats .wrap{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -192,7 +191,6 @@ footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
 <symbol id="up" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M17 17H7V7M17 7 7 17"/></symbol>
 <symbol id="ic-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
-<symbol id="ic-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
 <symbol id="zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
 <symbol id="zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></symbol>
 </defs></svg>
@@ -228,7 +226,7 @@ footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
 <p class="note"><svg class="i"><use href="#lock"/></svg>No registration required. Your details are never sold or shared.</p>
 </div>
 <div id="step2" class="body s2" hidden>
-<div class="bar"><button type="button" id="back" class="back"><svg class="i"><use href="#ic-back"/></svg>Back</button><b id="ttl"></b><div class="zoom" role="group" aria-label="Calculator zoom"><button type="button" id="zout" class="zb" aria-label="Zoom out"><svg class="i"><use href="#zoom-out"/></svg></button><button type="button" id="zl" class="zl" aria-label="Reset zoom to 100%">100%</button><button type="button" id="zin" class="zb" aria-label="Zoom in"><svg class="i"><use href="#zoom-in"/></svg></button></div><a id="ext" target="_blank" rel="noopener" aria-label="Open calculator in a new tab"><svg class="i"><use href="#ic-ext"/></svg></a></div>
+<div class="bar"><button type="button" id="back" class="back"><svg class="i"><use href="#ic-back"/></svg>Back</button><b id="ttl"></b><div class="zoom" role="group" aria-label="Calculator zoom"><button type="button" id="zout" class="zb" aria-label="Zoom out"><svg class="i"><use href="#zoom-out"/></svg></button><button type="button" id="zl" class="zl" aria-label="Reset zoom to 100%">100%</button><button type="button" id="zin" class="zb" aria-label="Zoom in"><svg class="i"><use href="#zoom-in"/></svg></button></div></div>
 <div class="frame"><div class="load" id="load">Loading calculator&hellip;</div><iframe id="calc" title="Freight calculator" loading="lazy"></iframe></div>
 </div></div>
 </div></div>
@@ -309,10 +307,23 @@ function choose(k){
 }
 function openCalc(t,u){
  $('step1').hidden=true;$('step2').hidden=false;$('stepLbl').textContent='Step 2 of 2';
- $('ttl').textContent=t;$('ext').href=u;$('load').style.display='grid';
- const f=$('calc');f.onload=()=>$('load').style.display='none';f.src=u;
+ $('ttl').textContent=t;$('load').style.display='grid';
+ const f=$('calc');f.onload=()=>{$('load').style.display='none';formOnly(f)};f.src=u;
  $('quote').scrollIntoView({behavior:'smooth',block:'start'});
 }
+let fh=0;
+function formOnly(f){
+ fh=0;
+ try{const d=f.contentDocument;
+  if(d&&d.body&&d.querySelector('form')){
+   d.querySelectorAll('form *').forEach(e=>{const k=e.matches('input,select,textarea,button,label,option,optgroup,[onclick]')||e.closest('table')||e.querySelector('input,select,textarea,button,[onclick]')||(e.matches('img')&&e.getBoundingClientRect().height<=70);if(!k)e.setAttribute('data-hide','')});
+   const s=d.createElement('style');s.textContent='html,body{background:#fff!important}body *:not(form):not(form *):not(:has(form)):not(.ui-widget):not(.ui-widget *){display:none!important}[data-hide]{display:none!important}';d.head.appendChild(s);
+   fh=Math.ceil(d.querySelector('form').getBoundingClientRect().bottom);
+  }
+ }catch(e){}
+ fit();
+}
+function fit(){const m=innerWidth<=620?560:innerWidth<=980?600:640;document.querySelector('.frame').style.height=fh?Math.min(m,Math.max(120,fh*z+16))+'px':''}
 $('back').onclick=()=>{$('step2').hidden=true;$('step1').hidden=false;$('stepLbl').textContent='Step 1 of 2';$('calc').src='about:blank'};
 let z=1;
 function setZ(v){
@@ -320,6 +331,7 @@ function setZ(v){
  document.querySelector('.frame').style.setProperty('--z',z);
  const p=Math.round(z*100)+'%';$('zl').textContent=p;$('zl').setAttribute('aria-label','Reset zoom to 100% (now '+p+')');
  $('zout').disabled=z<=.5;$('zin').disabled=z>=2;
+ fit();
 }
 $('zout').onclick=()=>setZ(z-.1);$('zin').onclick=()=>setZ(z+.1);$('zl').onclick=()=>setZ(1);
 const bg=$('burger'),mn=$('mnav');

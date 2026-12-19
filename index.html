@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Freight Quote | Global MAX Shipping AI</title>
+<meta name="description" content="Request an international freight quote for FCL, LCL, air freight and Ro/Ro shipping from Global MAX, a licensed freight forwarder since 1991.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2a66;--deep:#061a45;--blue:#1565c0;--sky:#e8f1fb;--amber:#f5a200;--amber-d:#d98a00;--peach:#fdebd0;--ink:#16233b;--mute:#5b6a82;--line:#dfe6f0;--wa:#25d366;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--deep)}
+body{overflow-x:hidden}
+body{font-family:Manrope,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* top + nav */
+.top{background:var(--deep);color:#c9d6ef;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.top b{color:#fff}.top a{display:inline-flex;align-items:center;gap:6px;color:var(--amber);font-weight:800}
+header{background:var(--navy);position:sticky;top:0;z-index:30}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+header img{height:46px;width:auto;display:block;border:0}
+nav{display:flex;gap:26px;font-weight:700;font-size:14px;color:#dbe6fb}
+nav a:hover{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--amber);color:#1a1200;font-weight:800;border:0;border-radius:999px;padding:13px 26px;font:800 15px Manrope,sans-serif;cursor:pointer;transition:background .2s,transform .2s;box-shadow:0 8px 20px rgba(245,162,0,.35)}
+.btn:hover{background:#ffb81f;transform:translateY(-2px)}
+.burger{display:none;width:44px;height:44px;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{background:var(--navy);border-top:1px solid rgba(255,255,255,.12);padding:10px 24px 22px;flex-direction:column;gap:2px}
+.mnav:not([hidden]){display:flex}
+.mnav>a:not(.btn){color:#dbe6fb;font-weight:700;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav .btn{margin-top:16px}
+.mcall{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--amber);font-weight:800;padding:14px 0 0}
+/* hero */
+.hero{margin-top:-1px;background:radial-gradient(1200px 500px at 85% -10%,#1d4fa6 0%,transparent 60%),linear-gradient(135deg,var(--deep),var(--navy) 60%,#0f3a85);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.5px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:96px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700;color:#ffe2a3}
+.hero h1{font-size:clamp(32px,5vw,58px);font-weight:700;text-transform:uppercase;margin:22px 0 18px;letter-spacing:-.015em}
+.hero h1 span{display:block;color:var(--amber)}
+.hero p.lead{font-size:18px;color:#cfdcf5;max-width:540px}
+.chips{display:flex;flex-wrap:wrap;gap:12px 22px;margin:28px 0 34px;font-weight:700;font-size:14px}
+.chips li{list-style:none;display:flex;align-items:center;gap:8px}.chips svg{color:var(--amber)}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.ghost{display:inline-flex;align-items:center;gap:10px;font-weight:800;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 24px}
+.ghost:hover{border-color:var(--amber);color:var(--amber)}
+/* form */
+.card{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 30px 70px rgba(2,12,40,.5);overflow:hidden}
+.card-h{background:var(--amber);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;color:#1a1200}
+.card-h h2{font-size:21px;font-weight:700;text-transform:uppercase}.card-h small{font-weight:800;font-size:12px;background:rgba(255,255,255,.55);padding:4px 10px;border-radius:99px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.service{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--peach);border:2px solid transparent;border-radius:12px;padding:16px 6px;font:800 13.5px Manrope,sans-serif;color:var(--navy);cursor:pointer;transition:.2s;text-align:center;line-height:1.2}
+.service svg{width:28px;height:28px}
+.service:hover{border-color:var(--amber);transform:translateY(-2px)}
+.service.active{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(21,101,192,.35)}
+.body{padding:24px 28px 28px}
+.q{font-weight:800;color:var(--navy);margin-bottom:12px}
+.hint{display:flex;gap:10px;align-items:center;background:var(--sky);color:var(--navy);border-radius:12px;padding:14px 16px;font-size:14px;font-weight:600}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font:700 15px Manrope,sans-serif;color:var(--navy);cursor:pointer;transition:.2s;animation:pop .25s ease both}
+.opt:hover{border-color:var(--amber);background:var(--peach);transform:translateX(4px)}
+.opt .d{width:38px;height:38px;border-radius:10px;background:var(--navy);color:var(--amber);display:grid;place-items:center}
+.opt .t{flex:1}.opt small{display:block;font-weight:600;color:var(--mute);font-size:12.5px}
+.opt>svg:last-child{color:var(--blue)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.note{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.s2{padding:0}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--sky);border-bottom:1px solid var(--line)}
+.bar b{flex:1;color:var(--navy);font-size:14px;line-height:1.3}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font:800 13px Manrope,sans-serif;color:var(--navy);cursor:pointer}
+.back:hover{border-color:var(--amber)}
+.bar a{color:var(--blue);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff}
+.frame{position:relative;height:640px;background:#fff;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;width:calc(100% + 30px);height:calc(100% + 30px);border:0;max-width:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:700}
+[hidden]{display:none!important}
+.card{min-width:0}
+/* stats */
+.stats{background:var(--amber);color:#1a1200}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px;padding-bottom:30px}
+.stat{display:flex;align-items:center;gap:14px}.stat svg{width:38px;height:38px}
+.stat b{font:700 24px Arial,Helvetica,sans-serif;display:block;line-height:1}.stat span{font-size:13px;font-weight:700}
+/* sections */
+section{padding:92px 0}
+.head{width:100%;max-width:none;margin-bottom:46px}
+.head h2{font-size:clamp(26px,3.6vw,40px);font-weight:700;color:var(--navy);text-transform:uppercase}
+.head p{color:var(--mute);margin-top:12px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sc{background:var(--peach);border-radius:var(--r);padding:30px;transition:transform .25s,box-shadow .25s;border:1px solid #f6d9ac}
+.sc:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,42,102,.14)}
+.ic{width:56px;height:56px;border-radius:14px;background:var(--navy);color:var(--amber);display:grid;place-items:center;margin-bottom:20px}.ic svg{width:28px;height:28px}
+.sc h3{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px}.sc p{font-size:15px;color:#4a5670}
+.sc.main{background:var(--blue);color:#fff;border-color:var(--blue)}.sc.main h3{color:#fff}.sc.main p{color:#dbe8fb}.sc.main .ic{background:#fff;color:var(--blue)}
+.why{background:linear-gradient(135deg,var(--deep),var(--navy));color:#fff}
+.why .head h2{color:#fff}.why .head p{color:#c3d2ee}
+.why .cards{grid-template-columns:repeat(4,1fr)}
+.wc{border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:28px;background:rgba(255,255,255,.05)}
+.wc .ic{background:var(--amber);color:#1a1200}.wc h3{font-size:19px;margin-bottom:8px}.wc p{font-size:14.5px;color:#c3d2ee}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s;position:relative}
+.step{position:relative;padding-top:6px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--amber);color:#1a1200;font:700 24px Arial,Helvetica,sans-serif;margin-bottom:18px;box-shadow:0 0 0 8px var(--peach)}
+.step h3{font-size:20px;color:var(--navy);margin-bottom:6px}.step p{color:var(--mute);font-size:15.5px}
+.how{background:#f6f9fd}
+.faq{width:100%;max-width:none}
+details{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff;transition:box-shadow .2s}
+details[open]{border-color:var(--blue);box-shadow:0 10px 26px rgba(21,101,192,.12)}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary svg{color:var(--blue);transition:transform .25s}details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mute)}
+.cta{background:linear-gradient(120deg,var(--amber),#ffbf3d);padding:64px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(24px,3.4vw,36px);font-weight:700;text-transform:uppercase;color:var(--deep)}.cta p{color:#4a3600;font-weight:600;margin-top:6px}
+.cta .btn{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(6,26,69,.35)}.cta .btn:hover{background:var(--deep)}
+footer{background:var(--deep);color:#b8c8e6;padding:56px 0 26px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer img{height:44px;margin-bottom:14px}footer h4{color:#fff;margin-bottom:12px;font-size:16px}
+footer li{list-style:none;margin-bottom:9px;display:flex;gap:10px;align-items:center}footer li svg{color:var(--amber)}
+footer a:hover{color:var(--amber)}
+.legal{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}.wa svg{width:28px;height:28px}
+@media(max-width:980px){.burger{display:flex}.hq{display:none}.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:64px}nav{display:none}.cards,.why .cards{grid-template-columns:1fr 1fr}.frame{height:600px}.stats .wrap{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.fg{grid-template-columns:1fr}}
+@media(max-width:620px){
+.wrap{padding:0 18px}
+.top span{display:none}.top .wrap{justify-content:center}
+header .wrap{height:64px}header img{height:36px;max-width:190px;object-fit:contain}
+.mnav{padding:6px 18px 20px}
+.hero .wrap{gap:36px;padding-top:36px;padding-bottom:48px}
+.badge{font-size:12px;padding:6px 12px}
+.hero h1{font-size:clamp(28px,8.4vw,36px);margin:18px 0 14px}
+.hero p.lead{font-size:16px}
+.chips{gap:10px 18px;margin:22px 0 26px;font-size:13.5px}
+.cta-row{flex-direction:column;align-items:stretch}.cta-row .btn,.ghost{width:100%;justify-content:center}
+.card{border-radius:16px}
+.card-h{padding:14px 18px;gap:10px}.card-h h2{font-size:17px}.card-h small{white-space:nowrap}
+.body{padding:18px}
+.svc{grid-template-columns:repeat(2,1fr);gap:8px}
+.service{flex-direction:row;justify-content:flex-start;gap:10px;padding:14px 12px;font-size:13px;text-align:left}
+.service svg{width:22px;height:22px}
+.opt{padding:12px;gap:12px;font-size:14px}.opt:hover{transform:none}
+.bar{padding:10px 12px;gap:8px}.bar b{font-size:13px}.back{padding:7px 12px}
+.frame{height:560px}
+.stats .wrap{grid-template-columns:1fr 1fr;gap:18px 12px;padding-top:24px;padding-bottom:24px}
+.stat{flex-direction:column;align-items:flex-start;gap:8px}.stat svg{width:30px;height:30px}.stat b{font-size:20px}.stat span{font-size:12.5px;display:block}
+section{padding:56px 0}
+.head{margin-bottom:30px}.head p{font-size:15.5px}
+.cards,.why .cards{grid-template-columns:1fr;gap:16px}
+.sc,.wc{padding:22px}.ic{width:48px;height:48px;margin-bottom:14px}
+.steps{gap:26px}
+summary{padding:16px 16px;font-size:15px}details p{padding:0 16px 18px;font-size:15px}
+.cta{padding:48px 0}.cta .wrap{flex-direction:column;align-items:flex-start}.cta .btn{width:100%}
+footer{padding:44px 0 90px}.fg{gap:28px}.legal{flex-direction:column}
+.wa{right:14px;bottom:14px;width:52px;height:52px}
+}
+@media(max-width:380px){.svc{grid-template-columns:1fr}.hero h1{font-size:27px}.stats .wrap{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ship" viewBox="0 0 24 24"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4M12 2v3"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="anchor" viewBox="0 0 24 24"><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M17 17H7V7M17 7 7 17"/></symbol>
+<symbol id="ic-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+<symbol id="ic-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+</defs></svg>
+
+<div class="top"><div class="wrap"><span>Licensed freight forwarder &middot; <b>FMC &middot; NVOCC &middot; OTI &middot; TSA &middot; IAC</b></span><a href="tel:+19292096003"><svg class="i"><use href="#phone"/></svg>929-209-6003</a></div></div>
+<header><div class="wrap">
+<a href="#top" aria-label="Global MAX Shipping AI"><img src="https://www.freight-calculator.com/assets/images/logo.png" alt="Global MAX Shipping AI"></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#why">Why Global MAX</a><a href="#how">How it works</a><a href="#faq">FAQs</a></nav>
+<a class="btn hq" href="#quote">Get a freight quote</a>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</div>
+<div class="mnav" id="mnav" hidden><a href="#services">Services</a><a href="#why">Why Global MAX</a><a href="#how">How it works</a><a href="#faq">FAQs</a><a class="btn" href="#quote">Get a freight quote</a><a class="mcall" href="tel:+19292096003"><svg class="i"><use href="#phone"/></svg>929-209-6003</a></div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<span class="badge"><svg class="i"><use href="#badge"/></svg>International freight forwarding since 1991</span>
+<h1>International shipping <span>freight services</span></h1>
+<p class="lead">Calculate your international container shipping cost online. Choose your service, open the calculator and get your freight rate &mdash; no registration required.</p>
+<ul class="chips"><li><svg class="i"><use href="#ship"/></svg>FCL &amp; LCL ocean</li><li><svg class="i"><use href="#plane"/></svg>Air cargo</li><li><svg class="i"><use href="#car"/></svg>Cars &amp; machinery</li><li><svg class="i"><use href="#shield"/></svg>Your data is never sold</li></ul>
+<div class="cta-row"><a class="btn" href="#quote">Start your quote<svg class="i"><use href="#arrow"/></svg></a><a class="ghost" href="tel:+19292096003"><svg class="i"><use href="#phone"/></svg>929-209-6003</a></div>
+</div>
+<div class="card" id="quote">
+<div class="card-h"><h2>Get your freight quote</h2><small id="stepLbl">Step 1 of 2</small></div>
+<div id="step1" class="body">
+<p class="q">Select your shipping service</p>
+<div class="svc" role="group" aria-label="Select shipping service">
+<button type="button" class="service" data-service="fcl" aria-pressed="false"><svg class="i"><use href="#ship"/></svg>FCL</button>
+<button type="button" class="service" data-service="lcl" aria-pressed="false"><svg class="i"><use href="#box"/></svg>LCL</button>
+<button type="button" class="service" data-service="air" aria-pressed="false"><svg class="i"><use href="#plane"/></svg>Air Freight</button>
+<button type="button" class="service" data-service="roro" aria-pressed="false"><svg class="i"><use href="#car"/></svg>Ro/Ro &amp; Special</button>
+</div>
+<div id="opts" aria-live="polite"><p class="hint"><svg class="i"><use href="#arrow"/></svg>Pick a service above to see your calculator options.</p></div>
+<p class="note"><svg class="i"><use href="#lock"/></svg>No registration required. Your details are never sold or shared.</p>
+</div>
+<div id="step2" class="body s2" hidden>
+<div class="bar"><button type="button" id="back" class="back"><svg class="i"><use href="#ic-back"/></svg>Back</button><b id="ttl"></b><a id="ext" target="_blank" rel="noopener" aria-label="Open calculator in a new tab"><svg class="i"><use href="#ic-ext"/></svg></a></div>
+<div class="frame"><div class="load" id="load">Loading calculator&hellip;</div><iframe id="calc" title="Freight calculator" loading="lazy"></iframe></div>
+</div></div>
+</div></div>
+
+<div class="stats"><div class="wrap">
+<div class="stat"><svg class="i"><use href="#clock"/></svg><div><b>Since 1991</b><span>35 years in logistics</span></div></div>
+<div class="stat"><svg class="i"><use href="#badge"/></svg><div><b>Licensed</b><span>NVOCC &amp; TSA-approved</span></div></div>
+<div class="stat"><svg class="i"><use href="#globe"/></svg><div><b>Worldwide</b><span>Ocean &amp; air routes</span></div></div>
+<div class="stat"><svg class="i"><use href="#users"/></svg><div><b>Direct</b><span>No marketplace middlemen</span></div></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<div class="head"><h2>Choose the right shipping service</h2><p>From a single pallet to a full container, Global MAX handles the freight option that fits your cargo.</p></div>
+<div class="cards">
+<div class="sc main"><div class="ic"><svg class="i"><use href="#ship"/></svg></div><h3>Full Container Load (FCL)</h3><p>Dedicated container shipping for larger commercial shipments.</p></div>
+<div class="sc"><div class="ic"><svg class="i"><use href="#box"/></svg></div><h3>Less than Container Load (LCL)</h3><p>Consolidated ocean freight for shipments that don't need a full container.</p></div>
+<div class="sc"><div class="ic"><svg class="i"><use href="#plane"/></svg></div><h3>Air Freight</h3><p>Air cargo options for time-sensitive international shipments.</p></div>
+<div class="sc"><div class="ic"><svg class="i"><use href="#car"/></svg></div><h3>Ro/Ro Vehicle Shipping</h3><p>Shipping coordination for cars and other eligible vehicles.</p></div>
+<div class="sc"><div class="ic"><svg class="i"><use href="#truck"/></svg></div><h3>Machinery &amp; Special Cargo</h3><p>Quote assistance for machinery, boats and specialized cargo.</p></div>
+<div class="sc"><div class="ic"><svg class="i"><use href="#anchor"/></svg></div><h3>Customs &amp; Documentation</h3><p>Export declarations, bills of lading and customs clearance support.</p></div>
+</div></div></section>
+
+<section class="why" id="why"><div class="wrap">
+<div class="head"><h2>A freight partner from quote to delivery</h2><p>Technology backed by experienced freight forwarding professionals who stay accountable for your cargo.</p></div>
+<div class="cards">
+<div class="wc"><div class="ic"><svg class="i"><use href="#clock"/></svg></div><h3>Experience since 1991</h3><p>Decades of international logistics and freight forwarding expertise.</p></div>
+<div class="wc"><div class="ic"><svg class="i"><use href="#globe"/></svg></div><h3>International reach</h3><p>Ocean and air freight options for shipments moving across borders.</p></div>
+<div class="wc"><div class="ic"><svg class="i"><use href="#clip"/></svg></div><h3>Shipping support</h3><p>Help with rate confirmation, booking and shipment documentation.</p></div>
+<div class="wc"><div class="ic"><svg class="i"><use href="#users"/></svg></div><h3>Direct team access</h3><p>Work with the Global MAX team, not a marketplace of providers.</p></div>
+</div></div></section>
+
+<section class="how" id="how"><div class="wrap">
+<div class="head"><h2>A simple quote process</h2><p>Share the essentials and let the team take it from there.</p></div>
+<div class="steps">
+<div class="step"><h3>Select your service</h3><p>Choose FCL, LCL, air freight, Ro/Ro or special cargo.</p></div>
+<div class="step"><h3>Enter shipment details</h3><p>Provide origin, destination and the cargo information for your service.</p></div>
+<div class="step"><h3>Submit your request</h3><p>Add your contact details and the Global MAX team will review and respond.</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="head"><h2>Frequently asked questions</h2></div>
+<div class="faq">
+<details><summary>What information do I need to request a freight quote?<svg class="i"><use href="#plus"/></svg></summary><p>Provide the shipment origin and destination, shipping service, cargo or container details, and your contact information. More complete details help the team review your request.</p></details>
+<details><summary>What is the difference between FCL and LCL shipping?<svg class="i"><use href="#plus"/></svg></summary><p>FCL (Full Container Load) uses a container dedicated to one shipment. LCL (Less than Container Load) consolidates cargo from multiple shippers in a shared container.</p></details>
+<details><summary>Can I request an air freight quote?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. Select Air Freight in the quote form and provide the origin, destination, gross weight and shipment details.</p></details>
+<details><summary>Can I request shipping for a car or machinery?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. Select Ro/Ro &amp; Special Cargo and describe the vehicle, machinery or other cargo so the team can review the requirements.</p></details>
+<details><summary>Does requesting a quote confirm a booking?<svg class="i"><use href="#plus"/></svg></summary><p>No. A quote request is an enquiry only. Rates, availability and booking details must be confirmed with Global MAX.</p></details>
+</div></div></section>
+
+<div class="cta"><div class="wrap"><div><h2>Ready to plan your next shipment?</h2><p>Send your shipment details and request freight quote assistance from Global MAX.</p></div><a class="btn" href="#quote">Get a freight quote<svg class="i"><use href="#arrow"/></svg></a></div></div>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><img src="https://www.freight-calculator.com/assets/images/logo.png" alt="Global MAX Shipping AI"><p>International Shipping Air and Sea Freight Services by Global MAX Network, LLC. Licensed and bonded NVOCC, Ocean Freight Forwarder and TSA-approved Indirect Air Carrier.</p></div>
+<div><h4>Contact</h4><ul><li><svg class="i"><use href="#phone"/></svg><a href="tel:+19292096003">929-209-6003</a></li><li><svg class="i"><use href="#mail"/></svg><a href="mailto:rates@freight-calculator.com">rates@freight-calculator.com</a></li><li><svg class="i"><use href="#globe"/></svg>freight-calculator.com</li></ul></div>
+<div><h4>Services</h4><ul><li><a href="#services">FCL &amp; LCL ocean freight</a></li><li><a href="#services">Air freight</a></li><li><a href="#services">Ro/Ro &amp; special cargo</a></li><li><a href="#faq">FAQs</a></li></ul></div>
+</div>
+<div class="legal"><span>F.M.C. &middot; N.V.O.C.C. &middot; O.T.I. &middot; T.S.A. &middot; I.A.C.</span><span>&copy; 2026 Freight-Calculator, Global MAX Network, LLC. All rights reserved.</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/19292096003" aria-label="Chat on WhatsApp"><svg class="i"><use href="#chat"/></svg></a>
+
+<script>
+const $=id=>document.getElementById(id);
+const D={
+fcl:[["Export 20’ / 40’ Container From US","https://www.freight-calculator.com/apxocean.asp","up","Shipping from the USA"],["Import 20’ / 40’ Container to US","https://www.freight-calculator.com/gmax/fcl.asp","down","Shipping into the USA"]],
+lcl:[["LCL Export Calculator From USA","https://www.freight-calculator.com/worldocr.asp","up","Shipping from the USA"],["LCL Import Calculator To USA","https://www.freight-calculator.com/ocean-asia/oceanasia.asp","down","Shipping into the USA"]],
+air:[["Air Freight Calculator (Export from USA)","https://www.freight-calculator.com/california-air/ca.asp","up","Shipping from the USA"],["Air Import Calculator (to USA)","https://www.freight-calculator.com/air-import/air_import.asp","down","Shipping into the USA"],["DHL Express Courier","https://www.freight-calculator.com/wholeicr.asp","plane","Courier and express parcels"]],
+roro:[["RO/RO Vehicles, Machinery & Boats","https://www.freight-calculator.com/Car-RO/carocr.asp","car","Cars, machinery and boats"]]};
+const btns=[...document.querySelectorAll('.service')];
+function choose(k){
+ btns.forEach(b=>{const a=b.dataset.service===k;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});
+ const box=$('opts');box.innerHTML='';
+ D[k].forEach(([t,u,ic,sub])=>{
+  const o=document.createElement('button');o.type='button';o.className='opt';
+  o.innerHTML='<span class="d"><svg class="i"><use href="#'+ic+'"/></svg></span><span class="t">'+t+'<small>'+sub+'</small></span><svg class="i"><use href="#arrow"/></svg>';
+  o.onclick=()=>openCalc(t,u);box.appendChild(o)});
+}
+function openCalc(t,u){
+ $('step1').hidden=true;$('step2').hidden=false;$('stepLbl').textContent='Step 2 of 2';
+ $('ttl').textContent=t;$('ext').href=u;$('load').style.display='grid';
+ const f=$('calc');f.onload=()=>$('load').style.display='none';f.src=u;
+ $('quote').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('back').onclick=()=>{$('step2').hidden=true;$('step1').hidden=false;$('stepLbl').textContent='Step 1 of 2';$('calc').src='about:blank'};
+const bg=$('burger'),mn=$('mnav');
+function menu(o){mn.hidden=!o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')}
+bg.onclick=()=>menu(mn.hidden);mn.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+matchMedia('(min-width:981px)').onchange=e=>{if(e.matches)menu(false)};
+btns.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.service)));
+</script>
+</body></html>
